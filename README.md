@@ -38,3 +38,15 @@ APK output:
 - Recurring transactions are stored as repeat settings/templates; automatic posting of future occurrences is not implemented yet.
 - The UI language selector applies to the main navigation and key labels; some form choices and helper labels remain in English in this starter.
 - The app does not connect to a bank or online account.
+
+
+## Updated app features (v1.1)
+
+- Launcher icon uses the receipt + green check + coin artwork supplied for MES DÉPENSES.
+- Startup splash displays “Created by Rahmonovic”.
+- English, French, and Arabic interface options; the selected language is saved locally, and Arabic uses right-to-left layout.
+- Loan entries affect the balance immediately: money borrowed is recorded as income (+), and money lent is recorded as an expense (−).
+- When a loan is settled, the matching repayment/collection is recorded automatically and a green check icon appears beside the amount.
+- Refreshed charcoal/green visual theme, rounded cards, and elevated dashboard panels.
+
+Loan accounting note: adding a borrowed amount increases the balance; adding money lent decreases it. Marking a borrowed loan as paid records an expense; marking a lent loan as repaid records income. This keeps the balance consistent without counting the original loan twice.

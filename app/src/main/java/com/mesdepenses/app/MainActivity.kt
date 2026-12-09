@@ -283,6 +283,12 @@ private fun money(value: Double): String = NumberFormat.getNumberInstance(Locale
     var person by remember { mutableStateOf("") }; var amount by remember { mutableStateOf("") }
     var direction by remember { mutableStateOf("owe") }; var due by remember { mutableStateOf(LocalDate.now().toString()) }
     var note by remember { mutableStateOf("") }
+    // Resolve localized strings during composition; coroutine callbacks are not composable.
+    val borrowedLabel = tr(64)
+    val lentLabel = tr(65)
+    val borrowedDebtLabel = tr(57)
+    val lentDebtLabel = tr(58)
+    val debtCategory = tr(63)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Text(tr(2), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Button(onClick = { show = true }) { Text("+ ${tr(47)}") }
@@ -312,8 +318,8 @@ private fun money(value: Double): String = NumberFormat.getNumberInstance(Locale
                             scope.launch {
                                 val txType = if (d.direction == "owe") "expense" else "income"
                                 dao.addTransaction(MoneyTransaction(type = txType, amount = d.amount,
-                                    description = if (d.direction == "owe") "${tr(64)} · ${d.person}" else "${tr(65)} · ${d.person}",
-                                    category = tr(63), date = LocalDate.now().toString()))
+                                    description = if (d.direction == "owe") "$borrowedLabel · ${d.person}" else "$lentLabel · ${d.person}",
+                                    category = debtCategory, date = LocalDate.now().toString()))
                                 dao.updateDebt(d.copy(paid = true))
                             }
                         }) { Text(tr(56)) }
@@ -340,8 +346,8 @@ private fun money(value: Double): String = NumberFormat.getNumberInstance(Locale
                 scope.launch {
                     dao.addDebt(Debt(person = person, amount = v, direction = direction, dueDate = due, note = note))
                     dao.addTransaction(MoneyTransaction(type = if (direction == "owe") "income" else "expense", amount = v,
-                        description = if (direction == "owe") "${tr(57)} · $person" else "${tr(58)} · $person",
-                        category = tr(63), date = LocalDate.now().toString()))
+                        description = if (direction == "owe") "$borrowedDebtLabel · $person" else "$lentDebtLabel · $person",
+                        category = debtCategory, date = LocalDate.now().toString()))
                 }
                 show = false; person = ""; amount = ""; note = ""
             }

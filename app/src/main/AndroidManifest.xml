@@ -2,6 +2,8 @@
     <application
         android:allowBackup="true"
         android:label="MES DÉPENSES"
+        android:icon="@drawable/mes_depenses_icon"
+        android:roundIcon="@drawable/mes_depenses_icon"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
